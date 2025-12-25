@@ -60,7 +60,8 @@ h1{margin:0 0 12px 0}
   background:#fbfdff;
   border:1px solid #eef2ff;
 }
-.todo-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.todo-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;transition:all 0.2s ease}
+.todo-item.completed .todo-text{text-decoration:line-through;color:#9ca3af;opacity:0.7}
 .delete-btn{
   background:transparent;
   border:1px solid var(--danger);

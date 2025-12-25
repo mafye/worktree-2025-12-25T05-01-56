@@ -5,6 +5,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let todos = JSON.parse(localStorage.getItem('todos') || '[]');
 
+  // 如果旧数据是字符串数组，转换为对象数组
+  if (todos.length > 0 && typeof todos[0] === 'string') {
+    todos = todos.map(text => ({ text, completed: false }));
+    save();
+  }
+
   function save() {
     localStorage.setItem('todos', JSON.stringify(todos));
   }
@@ -22,16 +28,20 @@ document.addEventListener('DOMContentLoaded', () => {
     todos.forEach((t, i) => {
       const li = document.createElement('li');
       li.className = 'todo-item';
+      if (t.completed) {
+        li.classList.add('completed');
+      }
 
       const span = document.createElement('span');
       span.className = 'todo-text';
-      span.textContent = t;
-      span.title = t;
+      span.textContent = t.text;
+      span.title = t.text;
+      span.dataset.index = i;
 
       const del = document.createElement('button');
       del.className = 'delete-btn';
       del.textContent = '删除';
-      del.setAttribute('aria-label', `删除任务 ${t}`);
+      del.setAttribute('aria-label', `删除任务 ${t.text}`);
       del.dataset.index = i;
 
       li.appendChild(span);
@@ -43,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function addTodo() {
     const value = input.value.trim();
     if (!value) return;
-    todos.push(value);
+    todos.push({ text: value, completed: false });
     save();
     render();
     input.value = '';
@@ -56,12 +66,19 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Enter') addTodo();
   });
 
-  // 事件委托处理删除
+  // 事件委托处理删除和完成状态切换
   list.addEventListener('click', (e) => {
     if (e.target.matches('.delete-btn')) {
       const idx = Number(e.target.dataset.index);
       if (!Number.isNaN(idx)) {
         todos.splice(idx, 1);
+        save();
+        render();
+      }
+    } else if (e.target.matches('.todo-text')) {
+      const idx = Number(e.target.dataset.index);
+      if (!Number.isNaN(idx)) {
+        todos[idx].completed = !todos[idx].completed;
         save();
         render();
       }
