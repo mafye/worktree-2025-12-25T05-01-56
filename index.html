@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>简单 Todo 应用</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Todo 列表</h1>
+
+    <div class="input-row">
+      <input id="todo-input" type="text" placeholder="添加新的 todo，按 Enter 或点击添加" aria-label="新 todo 内容">
+      <button id="add-btn">添加</button>
+    </div>
+
+    <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+
+    <p class="hint">提示：点击同一行的删除按钮可以移除任务。</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
